@@ -169,6 +169,64 @@ shows `LOW`, with the number of unsellable tokens called out separately, because
 your own money is stuck. SOL is reported on its own line and never mixed into the token
 totals.
 
+## How it works
+
+Four steps, in this order, because each one decides what the next one needs:
+
+1. **Token accounts.** `getTokenAccountsByOwner` for both the SPL Token program and the
+   Token-2022 program, then merged per mint (a wallet can hold several accounts of the
+   same token).
+2. **Mint accounts.** One batched `getMultipleAccounts` call for every mint at once:
+   authorities, decimals, and the Token-2022 extension list.
+3. **Prices.** Jupiter's public price API, in batches of 50 mints: USD price and on-chain
+   liquidity per mint.
+4. **Sell routes.** A Jupiter quote per token for the exact balance held, biggest positions
+   first. This is the step that produces the `EXIT` column, and the only honest way to ask
+   "can I get out".
+
+Nothing is signed and nothing is sent. The tool has no wallet keys and cannot move funds.
+
+```
+wallet ──▶ token accounts ──▶ mint accounts ──▶ prices ──▶ sell routes ──▶ score
+           (2 RPC calls)      (1 batched call)   (1 call)    (N calls)
+```
+
+### JSON output
+
+```json
+{
+  "tool": "solguard",
+  "wallet": "UpDA...VgF",
+  "sol": { "lamports": 520082000, "ui": 0.520082, "usd": 29.91 },
+  "tokens": [
+    {
+      "mint": "9F8JfdmMeh...",
+      "program": "token-2022",
+      "ui_amount": 1000.0,
+      "paper_usd": 0.001452,
+      "exit_usd": null,
+      "score": 0,
+      "verdict": "DANGER",
+      "findings": [
+        { "severity": "critical", "code": "no_market", "message": "Jupiter reports this token as not tradable: there is no market to sell into." }
+      ]
+    }
+  ],
+  "summary": {
+    "token_count": 18,
+    "priced_count": 3,
+    "paper_usd": 0.708,
+    "exit_usd": 0.708,
+    "trapped_share": 0.0001,
+    "counts": { "LOW": 3, "CAUTION": 1, "HIGH": 0, "DANGER": 14, "UNKNOWN": 0 },
+    "verdict": "LOW"
+  }
+}
+```
+
+That shape is what a bot wrapper would consume: one object per token, one summary, no
+parsing of terminal output.
+
 ## What it deliberately does not do
 
 - **It never guesses.** If a token has no price feed and its sell route was not tested

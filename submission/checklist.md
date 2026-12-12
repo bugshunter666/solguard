@@ -4,7 +4,7 @@
 
 - `solguard` — a real tool, not a mockup. Three commands (`scan`, `token`, `watch`),
   JSON output, exit codes, colour terminal output.
-- 24 unit tests, no network, running against real captured responses.
+- 26 unit tests, no network, running against real captured responses.
 - README in English with real output, a scoring table and an honest list of limits.
 - `docs/build-log.md` — the technical story (for the video, not for the submission form).
 - `demo/demo.sh` + `demo/transcript.txt` — the exact run to show on screen.
