@@ -1,0 +1,21 @@
+{
+ "status": 200,
+ "body": {
+  "2jUSPvEuxSxJ6nGpUHyXVAcNxyhugPC1iBeNjhTXzAUy": {
+   "createdAt": "2025-11-05T22:44:46Z",
+   "liquidity": 9127.04943871691,
+   "usdPrice": 0.0027785159904492327,
+   "blockId": 480604726,
+   "decimals": 8,
+   "priceChange24h": 4.025605216575567
+  },
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+   "createdAt": "2024-06-05T08:55:25.527Z",
+   "liquidity": 314462164.1832469,
+   "usdPrice": 0.9998705880689254,
+   "blockId": 480748185,
+   "decimals": 6,
+   "priceChange24h": 0.015085408804666238
+  }
+ }
+}

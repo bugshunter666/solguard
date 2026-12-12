@@ -1,0 +1,99 @@
+{
+ "jsonrpc": "2.0",
+ "result": {
+  "context": {
+   "slot": 480748211,
+   "apiVersion": "4.5.0-rc.1+cloudbreak0.3.0-dev.gitb16e70f.grpc18.0.0-rc6"
+  },
+  "value": [
+   {
+    "pubkey": "2QEfhpWfrpdpaYLu5ajiP3vNhDeGz2zYhuwuYF92NngY",
+    "account": {
+     "lamports": 2039280,
+     "data": {
+      "program": "spl-token",
+      "parsed": {
+       "info": {
+        "isNative": false,
+        "mint": "9neVeRePK8FSm4z8vX33MSNxoWm8Z5WeSHa9CBZhnDa6",
+        "owner": "83TSSS7qojPowqrrvH23mCrhEJjnJG2ygaf7FEq9ZgKC",
+        "state": "initialized",
+        "tokenAmount": {
+         "amount": "20000000000000",
+         "decimals": 9,
+         "uiAmount": 20000.0,
+         "uiAmountString": "20000"
+        }
+       },
+       "type": "account"
+      },
+      "space": 165
+     },
+     "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "executable": false,
+     "rentEpoch": 18446744073709551615,
+     "space": 165
+    }
+   },
+   {
+    "pubkey": "42iad4cgm8jCh2vURx5QAq8B2tKxnSayF55AvE71uHMY",
+    "account": {
+     "lamports": 2039280,
+     "data": {
+      "program": "spl-token",
+      "parsed": {
+       "info": {
+        "isNative": false,
+        "mint": "AHHDgYVQp3C8gFTremS2F3wgrVyWa3K1BYYeuPWJpump",
+        "owner": "83TSSS7qojPowqrrvH23mCrhEJjnJG2ygaf7FEq9ZgKC",
+        "state": "initialized",
+        "tokenAmount": {
+         "amount": "1000000",
+         "decimals": 6,
+         "uiAmount": 1.0,
+         "uiAmountString": "1"
+        }
+       },
+       "type": "account"
+      },
+      "space": 165
+     },
+     "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "executable": false,
+     "rentEpoch": 18446744073709551615,
+     "space": 165
+    }
+   },
+   {
+    "pubkey": "4XbrmC2vPuwUBzF4VHYY9SnNbCDtEqXVrrXNeoANj1BX",
+    "account": {
+     "lamports": 2039280,
+     "data": {
+      "program": "spl-token",
+      "parsed": {
+       "info": {
+        "isNative": false,
+        "mint": "2jUSPvEuxSxJ6nGpUHyXVAcNxyhugPC1iBeNjhTXzAUy",
+        "owner": "83TSSS7qojPowqrrvH23mCrhEJjnJG2ygaf7FEq9ZgKC",
+        "state": "initialized",
+        "tokenAmount": {
+         "amount": "7233225",
+         "decimals": 8,
+         "uiAmount": 0.07233225,
+         "uiAmountString": "0.07233225"
+        }
+       },
+       "type": "account"
+      },
+      "space": 165
+     },
+     "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+     "executable": false,
+     "rentEpoch": 18446744073709551615,
+     "space": 165
+    }
+   }
+  ]
+ },
+ "id": 1
+}

@@ -1,0 +1,7 @@
+{
+ "status": 400,
+ "body": {
+  "error": "The token 9neVeRePK8FSm4z8vX33MSNxoWm8Z5WeSHa9CBZhnDa6 is not tradable",
+  "errorCode": "TOKEN_NOT_TRADABLE"
+ }
+}

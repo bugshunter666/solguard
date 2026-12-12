@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solguard"
+version = "0.1.0"
+description = "Read-only risk audit for Solana wallets and tokens: authorities, Token-2022 extensions and real sell routes."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Ayman" }]
+keywords = ["solana", "security", "cli", "jupiter", "wallet"]
+dependencies = []
+
+[project.scripts]
+solguard = "solguard.cli:main"
+
+[tool.setuptools]
+packages = ["solguard"]

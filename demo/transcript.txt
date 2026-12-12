@@ -1,0 +1,109 @@
+
+== 1. Full wallet scan =================================================
+
+  .. reading SOL balance
+  .. reading token accounts (SPL + Token-2022)
+  .. 18 token(s) with a non-zero balance
+  .. reading mint accounts (authorities, Token-2022 extensions)
+  .. pricing 19 mint(s) through Jupiter
+  .. testing sell routes for 18 token(s) through Jupiter
+  .. 10/18 quoted
+
+SolGuard  v0.1.0  wallet risk report
+  wallet   UpDAs5c2KjEFzoX9xEgjvEWfZdgaXJCLj6b9bea3VgF
+  network  mainnet-beta  ·  2026-12-12 21:01 UTC
+
+  SOL balance    0.520056 SOL   $29.90   always liquid
+
+  #   TOKEN       AMOUNT     PAPER      EXIT  SCORE  RISK
+  --  ----------  ---------  ---------  ----  -----  ------
+  1   9F8J..pump  1,000.00   $0.001452  -     0  DANGER
+  2   AAnT..pump  1          $0.000001  -     0  DANGER
+  3   9neV..nDa6  10,000.00  -          -     0  DANGER
+  4   9zTD..i8P1  5,000.00   -          -     20  DANGER
+  5   A2hp..pump  500        -          -     0  DANGER
+  6   7o7P..pump  100        -          -     0  DANGER
+  7   AHHD..pump  1          -          -     0  DANGER
+  8   7nJA..XDq5  0.01       -          -     0  DANGER
+  9   3RxN..rise  0.001      -          -     0  DANGER
+  10  HzdK..a4P9  0.000947   -          -     0  DANGER
+  11  378d..SCtE  0.000947   -          -     0  DANGER
+  12  BsQ4..5t3x  0.000839   -          -     0  DANGER
+  ... 6 more token(s) hidden, use --limit to show them
+
+  WHAT IS WRONG
+  9F8Jfd..57pump  DANGER 0/100
+    x Jupiter reports this token as not tradable: there is no market to sell into.
+    ! Thin market: $1,259 of liquidity in total.
+  AAnTqw..Ltpump  DANGER 0/100
+    x Jupiter reports this token as not tradable: there is no market to sell into.
+    ! Thin market: $1,416 of liquidity in total.
+  9neVeR..ZhnDa6  DANGER 0/100
+    x Jupiter reports this token as not tradable: there is no market to sell into.
+
+  SUMMARY
+    tokens             18 total  ·  14 danger  ·  0 high  ·  1 caution  ·  3 low  ·  0 unverified
+    paper value        $0.708   (over 3 priced token(s))
+    real exit value    $0.708
+    trapped            0.01% of priced value
+
+  verdict: LOW   (14 unsellable token(s), but none of them holds value: nothing of yours is stuck)
+
+
+== 2. One token, in detail =============================================
+
+
+SolGuard  ·  single token audit
+  mint     5oSoANcLqQjEZ31ngvMmsd71LPUndwhKTe8bMmCysBMe
+  program  spl   decimals 6
+  price    -   liquidity $21,340
+  tested   selling 582 token(s)
+
+  score    55/100
+  verdict  CAUTION
+
+    x [high] Mint authority is still active: the creator can print unlimited new supply at any time.
+    x [high] Freeze authority is still active: the creator can freeze your token account so you cannot sell.
+    - [info] No USD price feed: this token has no recognised market.
+
+
+== 3. The same data as JSON ============================================
+
+  .. reading SOL balance
+  .. reading token accounts (SPL + Token-2022)
+  .. 18 token(s) with a non-zero balance
+  .. reading mint accounts (authorities, Token-2022 extensions)
+  .. pricing 19 mint(s) through Jupiter
+  .. testing sell routes for 2 token(s) through Jupiter
+{
+  "tool": "solguard",
+  "version": "0.1.0",
+  "generated_at": "2026-12-12 21:01 UTC",
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "wallet": "UpDAs5c2KjEFzoX9xEgjvEWfZdgaXJCLj6b9bea3VgF",
+  "sol": {
+    "lamports": 520035601,
+    "ui": 0.520035601,
+    "usd": 29.89281012063943
+  },
+  "tokens": [
+    {
+      "mint": "9neVeRePK8FSm4z8vX33MSNxoWm8Z5WeSHa9CBZhnDa6",
+      "program": "spl",
+      "decimals": 9,
+      "ui_amount": 10000.0,
+      "paper_usd": null,
+      "exit_usd": null,
+      "exit_ratio": null,
+      "score": null,
+      "verdict": "UNKNOWN",
+      "findings": [
+        {
+          "severity": "info",
+          "code": "no_price",
+          "message": "No USD price feed: this token has no recognised market."
+        },
+        {
+          "severity": "info",
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
