@@ -20,8 +20,7 @@ Fill the three placeholders first: `<VIDEO_LINK>`, `<POST_LINK>`, `<REPO_LINK>`.
 > authorities, plus Token-2022 extensions such as a permanent delegate, a transfer hook or
 > a transfer fee), and then asks Jupiter for a real swap route for the exact balance held.
 > That route is what produces the "exit value" column, and the gap between paper value and
-> exit value is the whole point: in the first wallet I tested, 14 of 18 tokens had no sell
-> route at all while the wallet showed a price next to every one of them.
+> exit value is the whole point: in the first wallet I tested, 14 of 18 tokens could not be sold while the wallet showed a price next to every one of them.
 >
 > No wallet keys, no transactions, no paid APIs: public Solana RPC and Jupiter's public
 > price and quote endpoints only. Python standard library only, 26 unit tests against
