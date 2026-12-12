@@ -27,6 +27,8 @@ The ones that mattered were the ones the wallet did not show: tokens where the c
 can still mint unlimited supply, tokens with a Token-2022 permanent delegate that can
 empty my account, and tokens that simply cannot be sold because no swap route exists.
 
+The first wallet I tested held 18 tokens. Fourteen of them could not be sold. The wallet showed them all the same way.
+
 SolGuard checks all of that in one command.
 
 ## Quick start
