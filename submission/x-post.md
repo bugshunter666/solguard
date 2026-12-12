@@ -11,7 +11,7 @@ Replace `<REPO_LINK>` with the public repo link.
 ## Version A — fits a normal (non-Premium) post, 280 characters
 
 ```
-I built SolGuard: it shows which tokens in a Solana wallet you can actually sell, not just what they claim to be worth. In my test wallet 14 of 18 tokens had no sell route at all. @SuperteamVN #WinterChallenge #RaceUpdates on @solana <REPO_LINK>
+I built SolGuard: it shows which tokens in a Solana wallet you can actually sell, not just what they claim to be worth. In my test wallet 14 of 18 tokens could not be sold. @SuperteamVN #WinterChallenge #RaceUpdates on @solana <REPO_LINK>
 ```
 
 ## Version B — long post, only if the account has Premium
@@ -32,7 +32,7 @@ Code + demo: <REPO_LINK>
 
 Post 1:
 ```
-I built SolGuard: it shows which tokens in a Solana wallet you can actually sell. In my test wallet 14 of 18 tokens had no sell route at all. @SuperteamVN #WinterChallenge #RaceUpdates on @solana <REPO_LINK>
+I built SolGuard: it shows which tokens in a Solana wallet you can actually sell. In my test wallet 14 of 18 tokens could not be sold. @SuperteamVN #WinterChallenge #RaceUpdates on @solana <REPO_LINK>
 ```
 
 Reply 1:
