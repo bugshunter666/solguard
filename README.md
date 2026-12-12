@@ -38,6 +38,12 @@ git clone <repo-url> solguard && cd solguard
 python3 -m solguard scan <WALLET_ADDRESS>
 ```
 
+On Windows, `python` instead of `python3`:
+
+```powershell
+python -m solguard scan <WALLET_ADDRESS>
+```
+
 Optional, for a `solguard` command on your PATH:
 
 ```bash
@@ -179,7 +185,7 @@ totals.
 python3 -m unittest discover -s tests
 ```
 
-24 unit tests, no network. The fixtures in `tests/fixtures/` are real captured responses:
+26 unit tests, no network. The fixtures in `tests/fixtures/` are real captured responses:
 token accounts, plain SPL mints, a Token-2022 mint with a permanent delegate and a
 transfer hook, and Jupiter quote responses for a tradable token, a non-tradable token and
 a token with no route at that size.

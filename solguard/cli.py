@@ -42,6 +42,25 @@ EXIT_ERROR = 2
 VERDICT_RANK = {DANGER: 0, HIGH_RISK: 1, CAUTION: 2, UNKNOWN: 3, LOW: 4}
 
 
+BASE58_ALPHABET = set("123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz")
+
+
+def is_address(value: str) -> bool:
+    """A Solana address is base58 and 32-44 characters long."""
+    if not isinstance(value, str) or not 32 <= len(value) <= 44:
+        return False
+    return set(value) <= BASE58_ALPHABET
+
+
+def reject_bad_address(value: str) -> int:
+    print(
+        f"solguard: '{value}' is not a Solana address (base58, 32-44 characters). "
+        "Copy the address from the wallet, not the shortened version.",
+        file=sys.stderr,
+    )
+    return EXIT_ERROR
+
+
 def note(message: str) -> None:
     print(f"  .. {message}", file=sys.stderr)
 
@@ -264,6 +283,8 @@ def audit_mint(mint: str, rpc: SolanaRpc, jupiter: Jupiter, amount: Optional[flo
 
 
 def cmd_scan(args: argparse.Namespace) -> int:
+    if not is_address(args.wallet):
+        return reject_bad_address(args.wallet)
     rpc = SolanaRpc(url=args.rpc, verbose=args.verbose)
     jupiter = Jupiter()
     result = audit_wallet(
@@ -296,6 +317,8 @@ def cmd_scan(args: argparse.Namespace) -> int:
 
 
 def cmd_token(args: argparse.Namespace) -> int:
+    if not is_address(args.mint):
+        return reject_bad_address(args.mint)
     rpc = SolanaRpc(url=args.rpc, verbose=args.verbose)
     jupiter = Jupiter()
     report = audit_mint(args.mint, rpc, jupiter, args.amount)
@@ -322,6 +345,8 @@ def cmd_token(args: argparse.Namespace) -> int:
 
 
 def cmd_watch(args: argparse.Namespace) -> int:
+    if not is_address(args.wallet):
+        return reject_bad_address(args.wallet)
     rpc = SolanaRpc(url=args.rpc, verbose=args.verbose)
     jupiter = Jupiter()
     seen: Dict[str, str] = {}

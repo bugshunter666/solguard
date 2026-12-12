@@ -34,6 +34,22 @@ def snapshot(**kwargs) -> TokenSnapshot:
     return TokenSnapshot(**defaults)
 
 
+class AddressTest(unittest.TestCase):
+    def test_accepts_real_addresses(self):
+        from solguard.cli import is_address
+
+        self.assertTrue(is_address("5762vxcc86gS4jtndhySs6b73RJCTuWuGJtYdu7pTKqo"))
+        self.assertTrue(is_address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"))
+
+    def test_rejects_junk(self):
+        from solguard.cli import is_address
+
+        self.assertFalse(is_address("not-a-wallet"))
+        self.assertFalse(is_address("9F8J..pump"))
+        self.assertFalse(is_address(""))
+        self.assertFalse(is_address("0OIl" * 8))  # characters base58 never uses
+
+
 class ParseTokenAccountsTest(unittest.TestCase):
     def test_parses_amounts_and_mints(self):
         payload = load("token_accounts_spl.json")

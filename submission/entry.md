@@ -24,7 +24,7 @@ Fill the three placeholders first: `<VIDEO_LINK>`, `<POST_LINK>`, `<REPO_LINK>`.
 > route at all while the wallet showed a price next to every one of them.
 >
 > No wallet keys, no transactions, no paid APIs: public Solana RPC and Jupiter's public
-> price and quote endpoints only. Python standard library only, 24 unit tests against
+> price and quote endpoints only. Python standard library only, 26 unit tests against
 > captured real responses, MIT licensed.
 
 ## Anything Else (paste this whole block)
