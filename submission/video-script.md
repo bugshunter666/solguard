@@ -29,13 +29,14 @@ You can post one video now and add more later. This is video #1.
 ### 0:00 – 0:10 · Hook (screen: your wallet's token list, or the SolGuard table)
 
 > "My Solana wallet had eighteen tokens in it. Fourteen of them could not be sold at any
-> price. The wallet showed a dollar number next to every single one."
+> price. The wallet still listed every one of them next to my SOL balance, as if they were
+> all assets."
 
 ### 0:10 – 0:25 · Why (screen: still on the table)
 
-> "They were airdrops. Fake rewards, tokens named after real projects. A wallet tells you
-> what a token is worth on paper. It never tells you who controls it, or whether anyone
-> will buy it from you."
+> "They were airdrops. Fake rewards, tokens named after real projects. A wallet shows you a
+> list and a number. It never tells you who controls the token, or whether anyone will buy
+> it from you."
 
 ### 0:25 – 0:55 · Demo, part 1 (screen: run `python3 -m solguard scan <wallet>`)
 
