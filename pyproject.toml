@@ -13,6 +13,9 @@ authors = [{ name = "Ahmed Ayman" }]
 keywords = ["solana", "security", "cli", "jupiter", "wallet"]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/bugshunter666/solguard"
+
 [project.scripts]
 solguard = "solguard.cli:main"
 
